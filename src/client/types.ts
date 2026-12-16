@@ -816,14 +816,14 @@ export interface Network {
  *
  * Derived from the generated operation rather than spelled out by hand: the
  * hand-written copy had already drifted behind the spec (no `fedwire_*`, no
- * `fednow_inbound`) before the `swift_*` values landed, and nothing failed.
+ * instant payment type) before the `swift_*` values landed, and nothing failed.
  * A sync that adds a value now reaches callers with no edit here.
  *
  * Inbound (a deposit into an onramp account, or a wallet):
  * - `ach_inbound` - ACH deposit (requires `account_id`)
  * - `fedwire_inbound` - Fedwire deposit (requires `account_id`)
  * - `swift_inbound` - International (SWIFT) deposit (requires `account_id`)
- * - `fednow_inbound` - FedNow deposit (requires `account_id`)
+ * - `instant_payment_inbound` - Instant payment deposit (requires `account_id`)
  * - `crypto_inbound` - Crypto deposit into a wallet (requires `wallet_address`)
  *
  * Outbound and reversal (against a one-off transaction funded from an offramp
@@ -852,7 +852,7 @@ export type SimulateInboundType = NonNullable<
  *
  * | Type | Required Fields |
  * |------|-----------------|
- * | `ach_inbound`, `fedwire_inbound`, `swift_inbound`, `fednow_inbound` | `account_id` |
+ * | `ach_inbound`, `fedwire_inbound`, `swift_inbound`, `instant_payment_inbound` | `account_id` |
  * | `crypto_inbound` | `wallet_address` |
  * | `*_outbound_*`, `*_reversal` | `account_id` + `one_off_transaction_id` |
  *

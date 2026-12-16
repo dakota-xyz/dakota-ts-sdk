@@ -64,7 +64,7 @@ export class SandboxResource extends BaseResource {
    *
    * | Type | Required Fields |
    * |------|-----------------|
-   * | `ach_inbound`, `fedwire_inbound`, `swift_inbound`, `fednow_inbound` | `account_id` |
+   * | `ach_inbound`, `fedwire_inbound`, `swift_inbound`, `instant_payment_inbound` | `account_id` |
    * | `crypto_inbound` | `wallet_address` |
    * | `*_outbound_*`, `*_reversal` | `account_id` + `one_off_transaction_id` |
    *

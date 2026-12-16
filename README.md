@@ -1067,7 +1067,7 @@ Test simulations (sandbox environment only).
 | `sandbox.listScenarios(params?)` | List available scenarios |
 
 `simulateInbound` covers every fiat rail — `ach_*`, `fedwire_*`, `swift_*`,
-`fednow_inbound` — plus `crypto_inbound`. Inbound types take the receiving
+`instant_payment_inbound` — plus `crypto_inbound`. Inbound types take the receiving
 `account_id`; outbound and reversal types take the funding offramp `account_id`
 AND the `one_off_transaction_id`. A SWIFT deposit is chosen by the ACCOUNT, not
 the type: `swift_inbound` and `fedwire_inbound` both book as SWIFT against a

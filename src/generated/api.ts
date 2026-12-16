@@ -4864,11 +4864,11 @@ export type components = {
              */
             readonly swiftFeeCents: number;
             /**
-             * @description Per-FedNow transaction fee in USD cents. Null when unset, in which
-             *     case the client's ACH fee applies.
+             * @description Per-instant-payment transaction fee in USD cents. Null when unset,
+             *     in which case the client's ACH fee applies.
              * @example 100
              */
-            readonly fednowFeeCents?: number | null;
+            readonly instantPaymentFeeCents?: number | null;
             /**
              * @description Per-individual-application-submission compliance fee in USD cents.
              * @example 500
@@ -5917,11 +5917,11 @@ export type components = {
         readonly Family: "evm" | "solana";
         /**
          * Payment Capability
-         * @description Type of payment rail capability supported. For onramp accounts, `us_bank_account` indicates the account accepts ACH, Wire (Fedwire), and FedNow deposits interchangeably. `fednow` is the FedNow instant US-domestic USD rail for payouts and deposits — $500k per-transaction cap on payouts; a payout destination whose bank cannot receive FedNow is rejected at account creation with problem type `https://docs.dakota.xyz/api-reference/errors#fednow-destination-unreachable` — route that destination over `ach` instead. `swift` is the international USD wire rail: gated on the customer's `international_wire` capability, USD only, payouts target `fiat_iban` destinations, and deposit instructions carry the BIC and the beneficiary address. Intermediary banks may deduct fees en route, so the amount received can be lower than the amount sent. `sepa` is not currently offered.
+         * @description Type of payment rail capability supported. For onramp accounts, `us_bank_account` indicates the account accepts ACH, Wire (Fedwire), and instant payment deposits interchangeably. `instant_payment` is the US-domestic USD rail that settles in seconds, at any hour, for payouts and deposits. A payout is capped at $250,000 by default, and the cap can be raised to at most $500,000. A payout destination whose bank cannot receive instant payments is rejected at account creation with problem type `https://docs.dakota.xyz/api-reference/errors#instant-payment-destination-unreachable` — route that destination over `ach` instead. `swift` is the international USD wire rail: gated on the customer's `international_wire` capability, USD only, payouts target `fiat_iban` destinations, and deposit instructions carry the BIC and the beneficiary address. Intermediary banks may deduct fees en route, so the amount received can be lower than the amount sent. `sepa` is not currently offered.
          * @example ach
          * @enum {string}
          */
-        readonly PaymentCapability: "ach" | "fedwire" | "swift" | "sepa" | "us_bank_account" | "fednow";
+        readonly PaymentCapability: "ach" | "fedwire" | "swift" | "sepa" | "us_bank_account" | "instant_payment";
         /**
          * Transaction Status
          * @description Current status of a transaction.
@@ -5994,7 +5994,7 @@ export type components = {
          *     `rail` on an `onramp` is optional because the account's inbound rails
          *     come from `capabilities`. `swift` and `sepa` must appear in
          *     `capabilities` and narrow the account to that rail. `ach`, `fedwire`
-         *     and `fednow` must also appear in `capabilities`, but all resolve to
+         *     and `instant_payment` must also appear in `capabilities`, but all resolve to
          *     `us_bank_account` — the same result as omitting `rail` when the
          *     capabilities include a US rail. `us_bank_account` itself is accepted
          *     as `rail` regardless of the capabilities list.
@@ -25784,7 +25784,7 @@ export interface operations {
                      * @example ach_inbound
                      * @enum {string}
                      */
-                    readonly type: "ach_inbound" | "fedwire_inbound" | "wire_inbound" | "swift_inbound" | "fednow_inbound" | "crypto_inbound" | "ach_outbound_returned" | "ach_outbound_failed" | "fedwire_outbound_returned" | "wire_outbound_returned" | "swift_outbound_returned" | "fedwire_outbound_failed" | "wire_outbound_failed" | "swift_outbound_failed" | "ach_outbound_settled" | "ach_outbound_rejected" | "fedwire_outbound_settled" | "wire_outbound_settled" | "swift_outbound_settled" | "fedwire_outbound_rejected" | "wire_outbound_rejected" | "swift_outbound_rejected" | "ach_reversal" | "fedwire_reversal" | "wire_reversal" | "swift_reversal";
+                    readonly type: "ach_inbound" | "fedwire_inbound" | "wire_inbound" | "swift_inbound" | "instant_payment_inbound" | "crypto_inbound" | "ach_outbound_returned" | "ach_outbound_failed" | "fedwire_outbound_returned" | "wire_outbound_returned" | "swift_outbound_returned" | "fedwire_outbound_failed" | "wire_outbound_failed" | "swift_outbound_failed" | "ach_outbound_settled" | "ach_outbound_rejected" | "fedwire_outbound_settled" | "wire_outbound_settled" | "swift_outbound_settled" | "fedwire_outbound_rejected" | "wire_outbound_rejected" | "swift_outbound_rejected" | "ach_reversal" | "fedwire_reversal" | "wire_reversal" | "swift_reversal";
                     /**
                      * @description Platform account ID of the target onramp/offramp auto account.
                      *

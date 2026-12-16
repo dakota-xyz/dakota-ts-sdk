@@ -745,7 +745,7 @@ const current = await client.rdMarketingFee.getPayoutDestination(); // chain 'ei
 
 ```typescript
 // Simulate an inbound deposit. Fiat rails: ach_inbound, fedwire_inbound,
-// swift_inbound, fednow_inbound (all take the receiving account_id);
+// swift_inbound, instant_payment_inbound (all take the receiving account_id);
 // crypto_inbound takes wallet_address. The rail a deposit books on comes from
 // the ACCOUNT, so swift_inbound and fedwire_inbound behave identically.
 const result = await client.sandbox.simulateInbound({
